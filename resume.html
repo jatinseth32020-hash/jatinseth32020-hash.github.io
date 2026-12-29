@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jatin Seth — Resume (2026)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #EFEAE1;
+      --paper: #FFFFFF;
+      --ink: #161412;
+      --ink-soft: #3B3630;
+      --ink-muted: #6E665D;
+      --accent: #7A2328;
+      --tint: #F7F3EC;
+      --rule: #E3DDD2;
+      --serif: 'Instrument Serif', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      padding: 24px 16px 48px;
+    }
+
+    .toolbar {
+      max-width: 210mm;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid rgba(22,20,18,0.18);
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tool-btn:hover { background: var(--tint); }
+    .tool-btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .tool-btn.primary:hover { background: var(--accent); border-color: var(--accent); }
+
+    .sheet {
+      width: 210mm;
+      min-height: 296mm;
+      max-width: 100%;
+      margin: 0 auto;
+      background: var(--paper);
+      padding: 13mm 15mm 12mm;
+      box-shadow: 0 18px 48px rgba(22, 20, 18, 0.12);
+      border-radius: 4px;
+    }
+
+    /* Header */
+    .res-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 11px;
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 11px;
+    }
+
+    .avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      flex-shrink: 0;
+    }
+
+    .header-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .name-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .name {
+      font-family: var(--serif);
+      font-size: 31px;
+      line-height: 1;
+      letter-spacing: -0.015em;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .role-title {
+      font-size: 11.2px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-top: 3px;
+    }
+
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px 14px;
+      margin-top: 7px;
+      font-size: 9.6px;
+      color: var(--ink-soft);
+    }
+
+    .contact-bar a {
+      color: var(--ink-soft);
+      text-decoration: none;
+    }
+
+    .contact-bar a.accent-link {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* Highlights KPI Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 11px;
+    }
+
+    .kpi-box {
+      background: var(--tint);
+      border: 1px solid var(--rule);
+      border-radius: 5px;
+      padding: 6px 9px;
+      text-align: center;
+    }
+
+    .kpi-num {
+      font-family: var(--serif);
+      font-size: 18px;
+      line-height: 1;
+      color: var(--accent);
+    }
+
+    .kpi-lbl {
+      font-size: 8.2px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      margin-top: 2px;
+      letter-spacing: 0.02em;
+    }
+
+    /* Section Headings */
+    .sec {
+      margin-bottom: 10.5px;
+    }
+
+    .sec-title {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: var(--tint);
+      border-left: 3px solid var(--accent);
+      padding: 4px 9px;
+      margin-bottom: 7px;
+    }
+
+    .summary-text {
+      font-size: 9.8px;
+      line-height: 1.52;
+      color: var(--ink-soft);
+    }
+
+    /* Experience */
+    .exp-item {
+      margin-bottom: 9px;
+    }
+
+    .exp-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .exp-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 3px;
+    }
+
+    .exp-left {
+      font-size: 10.6px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .exp-role {
+      font-weight: 600;
+      color: var(--accent);
+      font-style: italic;
+    }
+
+    .exp-date {
+      font-family: var(--mono);
+      font-size: 8.6px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .exp-list {
+      padding-left: 15px;
+      font-size: 9.4px;
+      line-height: 1.46;
+      color: var(--ink-soft);
+    }
+
+    .exp-list li {
+      margin-bottom: 2.5px;
+    }
+
+    .exp-list strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Two-column lower grid */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .edu-item {
+      margin-bottom: 6.5px;
+    }
+
+    .edu-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .edu-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .edu-school {
+      font-size: 9.7px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .edu-yr {
+      font-family: var(--mono);
+      font-size: 8.4px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .edu-deg {
+      font-size: 9.2px;
+      color: var(--ink-soft);
+      margin-top: 1px;
+    }
+
+    .skill-group {
+      margin-bottom: 6px;
+      font-size: 9.2px;
+      line-height: 1.44;
+      color: var(--ink-soft);
+    }
+
+    .skill-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-group strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .portfolio-callout {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 5px;
+      background: var(--tint);
+      border: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 8.9px;
+      color: var(--ink-soft);
+    }
+
+    .portfolio-callout a {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: underline;
+      word-break: break-all;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .toolbar { display: none !important; }
+      .sheet {
+        box-shadow: none;
+        border-radius: 0;
+        width: 210mm;
+        min-height: 297mm;
+        max-height: 297mm;
+        overflow: hidden;
+        padding: 12mm 14mm 10mm;
+      }
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a class="tool-btn" href="index.html">← Back to Portfolio</a>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="tool-btn primary" href="Jatin_Seth_Resume_2026.pdf" download>↓ Download PDF</a>
+      <button class="tool-btn" onclick="window.print()" type="button">Print / Save PDF</button>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <!-- Header -->
+    <header class="res-header">
+      <img class="avatar" src="assets/photos/jatin-headshot.jpg" alt="Jatin Seth" />
+      <div class="header-main">
+        <div class="name-row">
+          <h1 class="name">Jatin Seth</h1>
+          <span style="font-family:var(--mono);font-size:8.4px;color:var(--ink-muted)">VARANASI · JAIPUR, INDIA</span>
+        </div>
+        <div class="role-title">Content Planner · Creative Strategist · Brand Storyteller</div>
+        <div class="contact-bar">
+          <a href="tel:+918303901537">+91 83039 01537</a>
+          <span>·</span>
+          <a href="mailto:jatinseth32020@gmail.com">jatinseth32020@gmail.com</a>
+          <span>·</span>
+          <a href="https://www.linkedin.com/in/jatin-seth-2b469b275" target="_blank" rel="noopener">linkedin.com/in/jatin-seth-2b469b275</a>
+          <div style="flex-basis:100%;margin-top:1px">
+            <a class="accent-link" href="https://jatinseth32020-hash.github.io/" target="_blank" rel="noopener">Live Portfolio: https://jatinseth32020-hash.github.io/</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Verified Proof Metrics -->
+    <div class="kpi-strip">
+      <div class="kpi-box">
+        <div class="kpi-num">143+</div>
+        <div class="kpi-lbl">DAM-Planned Scripts</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-num">98.6%</div>
+        <div class="kpi-lbl">First-Time Approval</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-num">21</div>
+        <div class="kpi-lbl">Master Concept Decks</div>
+      </div>
+      <div class="kpi-box">
+        <div class="kpi-num">15</div>
+        <div class="kpi-lbl">Campaigns &amp; Briefs</div>
+      </div>
+    </div>
+
+    <!-- About Me / Profile -->
+    <section class="sec">
+      <h2 class="sec-title">Profile Summary</h2>
+      <p class="summary-text">
+        Curious, growth-driven Content Planner, Creative Strategist, and Brand Storyteller with academic training in Journalism &amp; Mass Communication (MA in progress, BA completed). Combines creative instinct with structured campaign execution—owning the full content lifecycle from audience insight, master concepting, and high-converting scriptwriting to shoot logistics, influencer coordination, and on-camera storytelling. Proven track record shipping 143+ approved performance and brand creatives inside enterprise DAM workflows for D2C fashion.
+      </p>
+    </section>
+
+    <!-- Work Experience -->
+    <section class="sec">
+      <h2 class="sec-title">Work Experience</h2>
+
+      <article class="exp-item">
+        <div class="exp-head">
+          <div class="exp-left">SAADAA (D2C Minimalist Apparel) — <span class="exp-role">Content Planner &amp; Creative Strategist (Marketing)</span></div>
+          <div class="exp-date">Jun 2026 – Present</div>
+        </div>
+        <ul class="exp-list">
+          <li><strong>High-Velocity Script Planning:</strong> Planned and scripted <strong>143 video assets</strong> across 6 flagship product &amp; colour launches (CPL012, CPL010, CPL007, CBO001, CCL001, CPL009) and 9 standalone briefs (NNC, ITE) inside SAADAA's Digital Asset Management (DAM) system, achieving a <strong>98.6% first-time leadership approval rate</strong> (141/143).</li>
+          <li><strong>Master Concept Architecture:</strong> Authored <strong>21 Master Planning Concepts</strong> (driving 70 linked video assets) and <strong>13 Campaign Brief Concept Notes</strong> (CIP005), defining core creative thesis, audience tension, visual hooks, A-roll/B-roll beats, styling, props, and shoot schedules.</li>
+          <li><strong>Multi-Format Paid &amp; Organic Execution:</strong> Engineered ad and organic scripts across Flatlay (22), ASMR (16), Ugly Ads (10), Transitions (7), Cinematic/Ad Films (6), Direct-to-Camera (4), QC Trust Stories, Founder narratives, and Festive Styling reels.</li>
+          <li><strong>Shoot Direction &amp; On-Camera Delivery:</strong> Collaborated with videographers, stylists, models, and editors across studio, warehouse, and Jaipur heritage bungalow shoots—and appeared on camera as brand presenter/talent for campaign and promotional reels.</li>
+        </ul>
+      </article>
+
+      <article class="exp-item">
+        <div class="exp-head">
+          <div class="exp-left">Team Pumpkin — <span class="exp-role">Influencer Marketing Intern</span></div>
+          <div class="exp-date">Apr 2024 – Jun 2024</div>
+        </div>
+        <ul class="exp-list">
+          <li>Built and maintained structured Excel campaign trackers managing influencer live dates, platform schedules, product allocations, and deliverables.</li>
+          <li>Identified, evaluated, and collaborated with niche industry creators to promote client products and drive authentic social reach.</li>
+          <li>Monitored creator publishing calendars to guarantee on-time go-lives and partnered with internal account teams to maximize campaign impact.</li>
+        </ul>
+      </article>
+
+      <article class="exp-item">
+        <div class="exp-head">
+          <div class="exp-left">Swell Audio App — <span class="exp-role">Content Creator Intern</span></div>
+          <div class="exp-date">Aug 2022 – Nov 2022</div>
+        </div>
+        <ul class="exp-list">
+          <li>Curated and published creative, timely multi-channel content across social media platforms, company blog, and website.</li>
+          <li>Pitched original content formats based on digital trend analysis, audience engagement insights, and platform best practices.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- Education & Skills Two-Column Grid -->
+    <div class="two-col">
+      <section class="sec">
+        <h2 class="sec-title">Education</h2>
+
+        <div class="edu-item">
+          <div class="edu-head">
+            <span class="edu-school">Manipal University Jaipur (Distance Learning)</span>
+            <span class="edu-yr">2025 – Present</span>
+          </div>
+          <div class="edu-deg">Master of Arts in Journalism &amp; Mass Communication</div>
+        </div>
+
+        <div class="edu-item">
+          <div class="edu-head">
+            <span class="edu-school">Tecnia Institute of Advanced Studies, New Delhi</span>
+            <span class="edu-yr">2021 – 2024</span>
+          </div>
+          <div class="edu-deg">Bachelor of Arts in Journalism &amp; Mass Communication</div>
+        </div>
+
+        <div class="edu-item">
+          <div class="edu-head">
+            <span class="edu-school">DALIMSS Sunbeam School, Sigra, Varanasi</span>
+            <span class="edu-yr">2019 – 2021</span>
+          </div>
+          <div class="edu-deg">Senior Secondary Education (Class XII, CBSE Board)</div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <h2 class="sec-title">Skills, Tools &amp; Languages</h2>
+
+        <div class="skill-group">
+          <strong>Creative Strategy &amp; Scriptwriting:</strong> Content Planning, Master Concepting, Hook Engineering, Performance Ad &amp; Organic Scripting, Brand Storytelling, Trend Analysis
+        </div>
+        <div class="skill-group">
+          <strong>Marketing &amp; Production:</strong> Influencer Marketing &amp; Collaboration, Campaign Tracking, DAM Workflows, Social Media Management, Shoot Direction, On-Camera Presenting
+        </div>
+        <div class="skill-group">
+          <strong>Tools &amp; Platforms:</strong> Saadaa DAM, Canva, VN Video Editor, WordPress, MS Office / Excel Trackers, Meta Ads Creative
+        </div>
+        <div class="skill-group">
+          <strong>Core Strengths &amp; Languages:</strong> Cross-Functional Teamwork, Communication, Time Management · <strong>Languages:</strong> English, Hindi
+        </div>
+      </section>
+    </div>
+
+    <!-- Selected Portfolio & Campaign Highlights -->
+    <section class="sec" style="margin-top:10px">
+      <h2 class="sec-title">Selected Campaigns &amp; Portfolio Highlights</h2>
+      <ul class="exp-list">
+        <li><strong>SAADAA Product &amp; Colour Launch Suites (CPL012 · CPL010 · CPL007 · CCL001):</strong> Planned 96 launch scripts and 18 Master Concepts across Airy Linen, Flowy Linen, and Festive capsules—spanning QC Trust films, ASMR flatlays, colour transitions, and founder narratives.</li>
+        <li><strong>Brand Films, Styling Reels &amp; On-Camera Presenting (CBO001 · Festive · Creator Reels):</strong> Directed and featured in menswear lookbooks, "This Is The Craft" studio brand film, "Outfit Check — Festive Edition", and direct-to-camera kinetic offer reels.</li>
+        <li><strong>Editorial Visual Direction &amp; Influencer Collabs:</strong> Curated Jaipur heritage menswear photography lookbooks, Varanasi Canon RAW editorial series, and creator-led grooming/lifestyle product demos (e.g., Philips Grooming UGC).</li>
+      </ul>
+    </section>
+
+    <!-- Live Always-Active Portfolio Footer Callout -->
+    <div class="portfolio-callout">
+      <div>
+        <strong>Interactive Portfolio (12 Reels · 21 Master Concepts · 143 Full DAM Scripts · Editorial Lookbook):</strong>
+      </div>
+      <a href="https://jatinseth32020-hash.github.io/" target="_blank" rel="noopener">https://jatinseth32020-hash.github.io/</a>
+    </div>
+  </main>
+</body>
+</html>
